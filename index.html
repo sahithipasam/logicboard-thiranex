@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logic Board</title>
+    <meta
+      name="description"
+      content="A client-side to-do app with CRUD, filtering, and localStorage persistence."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <h1>Logic Board</h1>
+        <p class="hero-copy">
+          A focused task manager for practicing DOM manipulation, event delegation,
+          and automatic persistence.
+        </p>
+      </section>
+
+      <section class="app-card" aria-label="To-do application">
+        <form id="task-form" class="composer" autocomplete="off">
+          <label class="sr-only" for="task-input">New task</label>
+          <input
+            id="task-input"
+            name="task"
+            type="text"
+            maxlength="120"
+            placeholder="Add a task and press Enter"
+            required
+          />
+          <button type="submit">Add task</button>
+        </form>
+
+        <div class="toolbar">
+          <div class="filters" role="tablist" aria-label="Task filters">
+            <button type="button" class="filter-button is-active" data-filter="all">All</button>
+            <button type="button" class="filter-button" data-filter="active">Active</button>
+            <button type="button" class="filter-button" data-filter="completed">Completed</button>
+          </div>
+          <button type="button" id="clear-completed" class="ghost-button">Clear completed</button>
+        </div>
+
+        <section class="stats" aria-label="Task statistics">
+          <div>
+            <span id="task-count" class="stat-value">0</span>
+            <span class="stat-label">tasks</span>
+          </div>
+          <div>
+            <span id="active-count" class="stat-value">0</span>
+            <span class="stat-label">active</span>
+          </div>
+          <div>
+            <span id="completed-count" class="stat-value">0</span>
+            <span class="stat-label">completed</span>
+          </div>
+        </section>
+
+        <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+        <p id="empty-state" class="empty-state" hidden>
+          No tasks match this filter. Add a new task or switch views.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
